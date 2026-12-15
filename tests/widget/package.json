@@ -1,0 +1,12 @@
+{
+  "name": "atiende-widget-tests",
+  "private": true,
+  "description": "Tests for src/atiende/static/widget.js in a simulated browser",
+  "type": "module",
+  "scripts": {
+    "test": "node --test"
+  },
+  "devDependencies": {
+    "jsdom": "^26.0.0"
+  }
+}
