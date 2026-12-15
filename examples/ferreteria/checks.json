@@ -1,0 +1,7 @@
+{
+  "checks": [
+    {"question": "¿Cuánto demora en llegar mi pedido?", "expect": "despachos.md#cuanto-demora-el-despacho"},
+    {"question": "¿A qué hora abren el sábado?", "expect": "tienda.md#horario-de-atencion"},
+    {"question": "¿Venden cemento a granel?", "expect": "handoff"}
+  ]
+}
