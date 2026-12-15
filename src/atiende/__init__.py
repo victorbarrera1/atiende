@@ -5,7 +5,7 @@ from .config import Config, LLMSettings, load_config
 from .inbox import Gap, Inbox
 from .knowledge import Chunk, load
 
-__version__ = "0.1.0.dev0"
+__version__ = "0.1.0"
 
 __all__ = [
     "Bot",

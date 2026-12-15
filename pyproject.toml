@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "atiende"
-version = "0.1.0.dev0"
+version = "0.1.0"
 description = "A customer support bot that answers only from your docs, cites them, hands off to a person when unsure, and learns from the answers you approve."
 readme = "README.md"
 requires-python = ">=3.10"
