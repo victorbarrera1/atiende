@@ -1,0 +1,7 @@
+{
+  "checks": [
+    {"question": "How long does shipping take to Valparaíso?", "expect": "shipping.md#how-long-does-delivery-take"},
+    {"question": "Can I cancel my subscription?", "expect": "subscriptions.md#pause-skip-or-cancel-a-subscription"},
+    {"question": "What is your phone number?", "expect": "handoff"}
+  ]
+}

@@ -1,0 +1,16 @@
+# Example settings for a small online coffee shop. Every line is optional.
+name = "Northbean Coffee"
+knowledge = "knowledge"
+language = "auto"
+
+[handoff]
+# webhook_url = "https://hooks.slack.com/services/..."
+
+[server]
+allowed_origins = ["*"]
+rate_limit = 20
+
+[llm]
+# Answers quote the docs when no model is set. To let a model word them:
+# model = "llama3.1:8b"
+# base_url = "http://localhost:11434/v1"
