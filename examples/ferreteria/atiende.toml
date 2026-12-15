@@ -1,0 +1,4 @@
+# Ejemplo en español: una ferretería de barrio ficticia.
+name = "Ferretería Los Aromos"
+knowledge = "knowledge"
+language = "es"
