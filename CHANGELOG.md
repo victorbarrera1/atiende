@@ -4,6 +4,8 @@ All notable changes to atiende are documented here. The format follows [Keep a C
 
 ## [Unreleased]
 
+## [0.1.0] - 2026-12-15
+
 ### Added
 
 - Answers only from Markdown help pages, with a citation for every answer. Sections come from `##` and `###` headings, with optional `<!-- url: -->` and `<!-- asked: -->` comments.
@@ -18,4 +20,5 @@ All notable changes to atiende are documented here. The format follows [Keep a C
 - Examples: an online coffee shop in English and a hardware store in Spanish.
 - CI on Python 3.10 to 3.14 on Linux, plus macOS and Windows, widget tests and an end-to-end check of the examples.
 
-[Unreleased]: https://github.com/victorbarrera1/atiende/commits/develop
+[Unreleased]: https://github.com/victorbarrera1/atiende/compare/v0.1.0...develop
+[0.1.0]: https://github.com/victorbarrera1/atiende/releases/tag/v0.1.0
