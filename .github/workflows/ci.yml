@@ -1,0 +1,88 @@
+name: ci
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: tests (py${{ matrix.python }}, ${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest]
+        python: ["3.10", "3.11", "3.12", "3.13", "3.14"]
+        include:
+          - os: macos-latest
+            python: "3.13"
+          - os: windows-latest
+            python: "3.13"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - run: python -m pip install -e ".[dev]"
+      - run: python -m pytest -q
+
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: python -m pip install ruff
+      - run: ruff check .
+      - run: ruff format --check .
+
+  widget:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: tests/widget
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: npm install --no-audit --no-fund
+      - run: npm test
+
+  examples:
+    name: examples end to end (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: python -m pip install .
+      - name: Every approved answer still works
+        run: |
+          (cd examples/coffee-shop && atiende check --offline)
+          (cd examples/ferreteria && atiende check --offline)
+      - name: Serve the API and ask it a question
+        if: runner.os == 'Linux'
+        working-directory: examples/coffee-shop
+        run: |
+          atiende serve --offline --port 8765 &
+          for i in $(seq 1 30); do curl -sf http://127.0.0.1:8765/healthz && break; sleep 1; done
+          out=$(curl -sf -X POST http://127.0.0.1:8765/api/ask \
+            -H 'Content-Type: application/json' \
+            -d '{"question": "How long does shipping take?"}')
+          echo "$out"
+          echo "$out" | python -c 'import json,sys; r=json.load(sys.stdin); assert r["answered"] and r["sources"], r'
+          curl -sf http://127.0.0.1:8765/widget.js > /dev/null
