@@ -10,7 +10,7 @@
 ![demo of atiende: a cited answer, a handoff, the list of gaps, teaching an answer and the checks passing](docs/demo.gif)
 
 ```bash
-pip install atiende
+pip install git+https://github.com/victorbarrera1/atiende   # not on PyPI yet
 atiende init          # settings, a knowledge folder and a checks file
 atiende serve         # API + chat widget on http://127.0.0.1:8765
 ```
@@ -176,7 +176,7 @@ The thresholds are cautious on purpose: a handoff costs you one email, a wrong a
 ## Use it in CI
 
 ```yaml
-- run: pip install atiende
+- run: pip install git+https://github.com/victorbarrera1/atiende
 - run: atiende check --offline
 ```
 
